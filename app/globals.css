@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Anton", "Impact", "Haettenschweiler", "Arial Black", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-jeopardy-navy text-white antialiased;
+    background-image:
+      radial-gradient(1200px 600px at 12% -10%, rgba(59, 30, 134, 0.75), transparent 60%),
+      radial-gradient(1000px 500px at 90% 0%, rgba(11, 27, 122, 0.85), transparent 55%),
+      radial-gradient(900px 700px at 50% 110%, rgba(26, 11, 61, 0.9), transparent 60%),
+      linear-gradient(180deg, #060b3b 0%, #0a0f47 45%, #05082b 100%);
+    background-attachment: fixed;
+  }
+
+  /* Keep the board from bouncing around when a modal opens. */
+  ::selection {
+    @apply bg-jeopardy-gold text-jeopardy-navy;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+
+  .text-shadow-hard {
+    text-shadow: 0 4px 0 rgba(0, 0, 0, 0.55), 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+
+  .gold-text {
+    @apply bg-gradient-to-b from-[#FFF4B8] via-[#FFD700] to-[#E8A400] bg-clip-text text-transparent;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-5 py-3
+           font-semibold transition-all duration-150 active:scale-[0.96]
+           disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100;
+  }
+
+  .btn-gold {
+    @apply btn bg-gradient-to-b from-[#FFE066] to-[#FFB800] text-jeopardy-navy
+           shadow-[0_6px_0_#B37F00] hover:from-[#FFEA8A] hover:to-[#FFC61A]
+           hover:shadow-[0_8px_0_#B37F00] hover:-translate-y-0.5
+           active:shadow-[0_2px_0_#B37F00] active:translate-y-1;
+  }
+
+  .btn-blue {
+    @apply btn bg-gradient-to-b from-[#3FC7FF] to-[#1E5CFF] text-white
+           shadow-[0_6px_0_#123a9e] hover:-translate-y-0.5
+           hover:shadow-[0_8px_0_#123a9e] active:shadow-[0_2px_0_#123a9e] active:translate-y-1;
+  }
+
+  .btn-green {
+    @apply btn bg-gradient-to-b from-[#6BFFA8] to-[#00B564] text-[#052b18]
+           shadow-[0_6px_0_#017a45] hover:-translate-y-0.5
+           hover:shadow-[0_8px_0_#017a45] active:shadow-[0_2px_0_#017a45] active:translate-y-1;
+  }
+
+  .btn-red {
+    @apply btn bg-gradient-to-b from-[#FF8A76] to-[#E01F2D] text-white
+           shadow-[0_6px_0_#8d1219] hover:-translate-y-0.5
+           hover:shadow-[0_8px_0_#8d1219] active:shadow-[0_2px_0_#8d1219] active:translate-y-1;
+  }
+
+  .btn-ghost {
+    @apply btn border border-white/15 bg-white/5 text-white/90 hover:bg-white/10;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-white/15 bg-black/30 px-4 py-3 text-white
+           outline-none transition focus:border-jeopardy-gold
+           focus:ring-2 focus:ring-jeopardy-gold/40 placeholder:text-white/30;
+  }
+
+  .keycap {
+    @apply inline-flex h-8 min-w-[2rem] items-center justify-center rounded-md border-b-4
+           border-white/20 bg-white/10 px-2 font-mono text-sm font-bold uppercase text-white;
+  }
+}
+
+/* Slim, on-theme scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 215, 0, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 215, 0, 0.55);
+}

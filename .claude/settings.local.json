@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "PowerShell(npm install --no-audit --no-fund)",
+      "PowerShell(npx tsc --noEmit 2>&1)",
+      "PowerShell(node \"C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-User-Downloads-Jeopardy-App\\\\b7dfe4fa-684e-47c6-bcc6-d06580ea2fcf\\\\scratchpad\\\\prepare.mjs\")",
+      "PowerShell(node \".tmp-verify\\\\run.mts\" 2>&1)",
+      "PowerShell(gh --version)",
+      "PowerShell(gh auth status)",
+      "PowerShell(git config --global user.name; git config --global user.email; git config --global credential.helper; Write-Output \"---\"; if \\(Test-Path \"$env:LOCALAPPDATA\\\\GitHubCLI\"\\) { \"gh config dir exists\" })",
+      "PowerShell(git init -b main 2>&1; git add -A; git status --short | Select-Object -First 30; Write-Output \"--- count ---\"; \\(git status --short | Measure-Object -Line\\).Lines)",
+      "PowerShell(git rm --cached \".claude/settings.local.json\" -q)",
+      "PowerShell(git add -A)"
+    ]
+  }
+}

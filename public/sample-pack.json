@@ -1,0 +1,185 @@
+{
+  "title": "Fun Trivia Night 🎉",
+  "categories": [
+    {
+      "name": "Pop Culture",
+      "clues": [
+        {
+          "value": 200,
+          "question": "This famous cartoon cat loves lasagna and hates Mondays.",
+          "answer": "Who is Garfield?"
+        },
+        {
+          "value": 400,
+          "question": "This pop star's 'Eras Tour' became the first tour to gross over $1 billion.",
+          "answer": "Who is Taylor Swift?"
+        },
+        {
+          "value": 600,
+          "question": "In the Marvel films, this metal makes up Captain America's shield.",
+          "answer": "What is vibranium?"
+        },
+        {
+          "value": 800,
+          "question": "This streaming show about upside-down worlds is set in Hawkins, Indiana.",
+          "answer": "What is Stranger Things?"
+        },
+        {
+          "value": 1000,
+          "question": "This four-piece band from Liverpool released the album 'Abbey Road' in 1969.",
+          "answer": "Who are The Beatles?"
+        }
+      ]
+    },
+    {
+      "name": "Couple Trivia",
+      "clues": [
+        {
+          "value": 200,
+          "question": "This traditional gift is given on a 25th wedding anniversary.",
+          "answer": "What is silver?"
+        },
+        {
+          "value": 400,
+          "question": "In the language of flowers, a red rose famously means this.",
+          "answer": "What is love (or passion)?"
+        },
+        {
+          "value": 600,
+          "question": "This Greek word for selfless, unconditional love is one of the ancient Greeks' four loves.",
+          "answer": "What is agape?"
+        },
+        {
+          "value": 800,
+          "question": "Couples in Paris famously (and illegally) attached these to the Pont des Arts bridge.",
+          "answer": "What are love locks?"
+        },
+        {
+          "value": 1000,
+          "question": "Gary Chapman's bestselling book says there are this many 'love languages'.",
+          "answer": "What is five?"
+        }
+      ]
+    },
+    {
+      "name": "Meme Lore",
+      "clues": [
+        {
+          "value": 200,
+          "question": "This meme features a man looking back at another woman while his girlfriend glares.",
+          "answer": "What is Distracted Boyfriend?"
+        },
+        {
+          "value": 400,
+          "question": "Rickrolling sends you to this Rick Astley song.",
+          "answer": "What is 'Never Gonna Give You Up'?"
+        },
+        {
+          "value": 600,
+          "question": "This Shiba Inu dog breed became the face of the 'much wow' meme and a cryptocurrency.",
+          "answer": "What is Doge?"
+        },
+        {
+          "value": 800,
+          "question": "'This is fine' features this animal calmly sipping coffee in a burning room.",
+          "answer": "What is a dog?"
+        },
+        {
+          "value": 1000,
+          "question": "In the 'Woman Yelling at a Cat' meme, this white cat sits in front of a plate of these.",
+          "answer": "What are vegetables (salad)?"
+        }
+      ]
+    },
+    {
+      "name": "Snack Attack",
+      "clues": [
+        {
+          "value": 200,
+          "question": "This spread of ground chickpeas is a staple of Middle Eastern dips.",
+          "answer": "What is hummus?"
+        },
+        {
+          "value": 400,
+          "question": "Pineapple on pizza is famously called this style, named for a country that didn't invent it.",
+          "answer": "What is Hawaiian?"
+        },
+        {
+          "value": 600,
+          "question": "This Japanese word means 'pressed sushi', but more commonly the drink you'd order is this rice wine.",
+          "answer": "What is sake?"
+        },
+        {
+          "value": 800,
+          "question": "Real champagne must come from this region of France.",
+          "answer": "What is Champagne?"
+        },
+        {
+          "value": 1000,
+          "question": "This spice, harvested by hand from crocus flowers, is the world's most expensive by weight.",
+          "answer": "What is saffron?"
+        }
+      ]
+    },
+    {
+      "name": "Movie Mashup",
+      "clues": [
+        {
+          "value": 200,
+          "question": "'I'll be back' is the catchphrase from this 1984 sci-fi film.",
+          "answer": "What is The Terminator?"
+        },
+        {
+          "value": 400,
+          "question": "This 1997 film about a sinking ship won 11 Academy Awards.",
+          "answer": "What is Titanic?"
+        },
+        {
+          "value": 600,
+          "question": "In Pixar's 'Up', the house is lifted by thousands of these.",
+          "answer": "What are balloons?"
+        },
+        {
+          "value": 800,
+          "question": "This director made 'Jaws', 'E.T.', and 'Jurassic Park'.",
+          "answer": "Who is Steven Spielberg?"
+        },
+        {
+          "value": 1000,
+          "question": "This 2019 Korean film was the first non-English movie to win Best Picture.",
+          "answer": "What is Parasite?"
+        }
+      ]
+    },
+    {
+      "name": "Wildly Random",
+      "clues": [
+        {
+          "value": 200,
+          "question": "This is the only planet in our solar system that rotates clockwise... along with Uranus.",
+          "answer": "What is Venus?"
+        },
+        {
+          "value": 400,
+          "question": "A group of these pink birds is called a 'flamboyance'.",
+          "answer": "What are flamingos?"
+        },
+        {
+          "value": 600,
+          "question": "Honey found in ancient Egyptian tombs was still this — edible or spoiled?",
+          "answer": "What is edible?"
+        },
+        {
+          "value": 800,
+          "question": "This is the only letter that doesn't appear in any U.S. state name.",
+          "answer": "What is Q?"
+        },
+        {
+          "value": 1000,
+          "question": "The shortest war in history lasted about 38 minutes, between Britain and this island sultanate.",
+          "answer": "What is Zanzibar?"
+        }
+      ]
+    }
+  ]
+}
