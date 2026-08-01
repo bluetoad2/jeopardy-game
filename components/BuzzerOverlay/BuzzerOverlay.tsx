@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Hand, Zap } from "lucide-react";
 import { useGame } from "@/lib/store";
 
@@ -16,14 +16,16 @@ export default function BuzzerOverlay() {
   const pct = answerSeconds > 0 ? Math.max(0, timeLeft / answerSeconds) : 0;
   const urgent = timeLeft <= 3;
 
+  // Deliberately no AnimatePresence here: this lives inside the clue overlay's
+  // own exit animation, and a nested presence swap can deadlock the unmount,
+  // leaving an invisible full-screen div that eats every click on the board.
   return (
-    <AnimatePresence mode="wait">
+    <>
       {buzzed ? (
         <motion.div
           key="buzzed"
           initial={{ opacity: 0, scale: 0.85, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.9 }}
           transition={{ type: "spring", stiffness: 400, damping: 20 }}
           className="relative w-full overflow-hidden rounded-2xl border-2 border-jeopardy-gold bg-jeopardy-gold/10 p-4"
         >
@@ -91,7 +93,6 @@ export default function BuzzerOverlay() {
           key="waiting"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
           className="w-full rounded-2xl border border-white/10 bg-black/25 p-4"
         >
           <div className="mb-3 flex items-center justify-center gap-2 text-white/60">
@@ -126,6 +127,6 @@ export default function BuzzerOverlay() {
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </>
   );
 }

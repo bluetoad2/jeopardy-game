@@ -1,0 +1,185 @@
+{
+  "title": "Wild Kingdom 🦁",
+  "categories": [
+    {
+      "name": "Baby Animals",
+      "clues": [
+        {
+          "value": 200,
+          "question": "A baby kangaroo goes by this name.",
+          "answer": "What is a joey?"
+        },
+        {
+          "value": 400,
+          "question": "A baby goat shares its name with a slang term for a human child.",
+          "answer": "What is a kid?"
+        },
+        {
+          "value": 600,
+          "question": "The ugly duckling was really one of these — a baby swan.",
+          "answer": "What is a cygnet?"
+        },
+        {
+          "value": 800,
+          "question": "Unlike rabbit babies, a baby hare is born furry and open-eyed, and is called this.",
+          "answer": "What is a leveret?"
+        },
+        {
+          "value": 1000,
+          "question": "This name for a baby eel is also a delicacy in Spain's Basque Country.",
+          "answer": "What is an elver?"
+        }
+      ]
+    },
+    {
+      "name": "Ocean Dwellers",
+      "clues": [
+        {
+          "value": 200,
+          "question": "The largest animal that has ever lived survives mostly on tiny krill.",
+          "answer": "What is the blue whale?"
+        },
+        {
+          "value": 400,
+          "question": "An octopus has three of these blood-pumping organs.",
+          "answer": "What are hearts?"
+        },
+        {
+          "value": 600,
+          "question": "In seahorses, this parent carries the eggs and gives birth.",
+          "answer": "What is the male (the father)?"
+        },
+        {
+          "value": 800,
+          "question": "The largest fish in the sea is this gentle, spotted filter-feeder.",
+          "answer": "What is the whale shark?"
+        },
+        {
+          "value": 1000,
+          "question": "The so-called 'immortal jellyfish' escapes death by reverting to this earlier, stalk-like life stage.",
+          "answer": "What is the polyp?"
+        }
+      ]
+    },
+    {
+      "name": "What's That Group Called?",
+      "clues": [
+        {
+          "value": 200,
+          "question": "A group of lions.",
+          "answer": "What is a pride?"
+        },
+        {
+          "value": 400,
+          "question": "A group of crows, with a decidedly sinister name.",
+          "answer": "What is a murder?"
+        },
+        {
+          "value": 600,
+          "question": "A group of owls, named after a governing body.",
+          "answer": "What is a parliament?"
+        },
+        {
+          "value": 800,
+          "question": "A group of jellyfish, which sounds like something you'd get on the wrist.",
+          "answer": "What is a smack?"
+        },
+        {
+          "value": 1000,
+          "question": "A group of porcupines, named for exactly what you'd expect.",
+          "answer": "What is a prickle?"
+        }
+      ]
+    },
+    {
+      "name": "Creepy Crawlies",
+      "clues": [
+        {
+          "value": 200,
+          "question": "This tiny colony insect can carry many times its own body weight.",
+          "answer": "What is an ant?"
+        },
+        {
+          "value": 400,
+          "question": "Spiders have this many legs — two more than an insect.",
+          "answer": "What is eight?"
+        },
+        {
+          "value": 600,
+          "question": "This praying predator is famous for being able to swivel its head to look over its shoulder.",
+          "answer": "What is a praying mantis?"
+        },
+        {
+          "value": 800,
+          "question": "Butterflies do their tasting with these appendages, which is why they stand on their food.",
+          "answer": "What are their feet?"
+        },
+        {
+          "value": 1000,
+          "question": "This beetle, named for what it rolls, steers a straight course by the light of the Milky Way.",
+          "answer": "What is a dung beetle?"
+        }
+      ]
+    },
+    {
+      "name": "Out on Safari",
+      "clues": [
+        {
+          "value": 200,
+          "question": "This is the tallest land animal on Earth.",
+          "answer": "What is a giraffe?"
+        },
+        {
+          "value": 400,
+          "question": "This striped animal's pattern is unique to each individual, like a fingerprint.",
+          "answer": "What is a zebra?"
+        },
+        {
+          "value": 600,
+          "question": "Black and white rhinos are both grey; they're really told apart by the shape of this body part.",
+          "answer": "What is the lip (the mouth)?"
+        },
+        {
+          "value": 800,
+          "question": "This enormous river-dwelling herbivore is considered one of Africa's most dangerous animals.",
+          "answer": "What is a hippopotamus?"
+        },
+        {
+          "value": 1000,
+          "question": "The world's largest bird can't fly a step, but it can outrun a racehorse.",
+          "answer": "What is an ostrich?"
+        }
+      ]
+    },
+    {
+      "name": "Animal Records",
+      "clues": [
+        {
+          "value": 200,
+          "question": "This spotted cat is the fastest animal on land.",
+          "answer": "What is a cheetah?"
+        },
+        {
+          "value": 400,
+          "question": "In a hunting dive, this falcon is the fastest animal on the planet.",
+          "answer": "What is the peregrine falcon?"
+        },
+        {
+          "value": 600,
+          "question": "Some of these shelled Galápagos and Aldabra residents have lived past 190 years.",
+          "answer": "What is a giant tortoise?"
+        },
+        {
+          "value": 800,
+          "question": "This deep-diving whale makes the loudest sound of any animal — clicks over 200 decibels.",
+          "answer": "What is the sperm whale?"
+        },
+        {
+          "value": 1000,
+          "question": "This microscopic 'water bear' can survive boiling, freezing, and the vacuum of space.",
+          "answer": "What is a tardigrade?"
+        }
+      ]
+    }
+  ]
+}

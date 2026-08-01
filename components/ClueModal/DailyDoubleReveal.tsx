@@ -16,7 +16,6 @@ export default function DailyDoubleReveal({ onDone }: { onDone: () => void }) {
       className="fixed inset-0 z-[60] flex cursor-pointer items-center justify-center overflow-hidden bg-jeopardy-navy"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.15 }}
       onClick={onDone}
     >
       {/* rotating starburst */}

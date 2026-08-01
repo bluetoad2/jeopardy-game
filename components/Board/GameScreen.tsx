@@ -59,7 +59,7 @@ export default function GameScreen() {
         </button>
       </header>
 
-      <main className="flex-1 px-2 pb-4 sm:px-4">
+      <main className="flex flex-1 items-center px-2 pb-4 sm:px-4">
         <Board />
       </main>
 

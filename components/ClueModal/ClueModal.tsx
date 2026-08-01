@@ -116,7 +116,6 @@ export default function ClueModal() {
                 <div className="w-full">
                   <motion.p
                     key={stage === "answer" ? "q-small" : "q-big"}
-                    layout
                     className={`mx-auto max-w-4xl text-center font-display uppercase leading-tight text-shadow-hard transition-all ${
                       stage === "answer"
                         ? "text-lg text-white/55 sm:text-2xl"
@@ -126,47 +125,42 @@ export default function ClueModal() {
                     {clue.question}
                   </motion.p>
 
-                  <AnimatePresence>
-                    {stage === "answer" && (
-                      <motion.div
-                        initial={{ opacity: 0, rotateX: -90, y: 20 }}
-                        animate={{ opacity: 1, rotateX: 0, y: 0 }}
-                        transition={{ type: "spring", stiffness: 180, damping: 18 }}
-                        style={{ transformPerspective: 1000 }}
-                        className="mx-auto mt-8 max-w-4xl rounded-2xl border-2 border-jeopardy-gold/60 bg-jeopardy-gold/10 p-6 text-center"
-                      >
-                        <p className="mb-2 text-xs uppercase tracking-[0.3em] text-jeopardy-gold/70">
-                          Correct response
-                        </p>
-                        <p className="font-display text-2xl uppercase leading-tight gold-text sm:text-4xl">
-                          {clue.answer}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {stage === "answer" && (
+                    <motion.div
+                      initial={{ opacity: 0, rotateX: -90, y: 20 }}
+                      animate={{ opacity: 1, rotateX: 0, y: 0 }}
+                      transition={{ type: "spring", stiffness: 180, damping: 18 }}
+                      style={{ transformPerspective: 1000 }}
+                      className="mx-auto mt-8 max-w-4xl rounded-2xl border-2 border-jeopardy-gold/60 bg-jeopardy-gold/10 p-6 text-center"
+                    >
+                      <p className="mb-2 text-xs uppercase tracking-[0.3em] text-jeopardy-gold/70">
+                        Correct response
+                      </p>
+                      <p className="font-display text-2xl uppercase leading-tight gold-text sm:text-4xl">
+                        {clue.answer}
+                      </p>
+                    </motion.div>
+                  )}
 
                   {/* Result flash */}
-                  <AnimatePresence>
-                    {lastResult && (
-                      <motion.div
-                        key={lastResult + String(buzzedPlayerId)}
-                        initial={{ opacity: 0, scale: 0.7 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="mt-6 text-center font-display text-3xl sm:text-4xl"
-                      >
-                        {lastResult === "correct" && (
-                          <span className="text-emerald-400">✅ Correct!</span>
-                        )}
-                        {lastResult === "wrong" && (
-                          <span className="text-red-400">❌ Nope!</span>
-                        )}
-                        {lastResult === "timeUp" && (
-                          <span className="text-amber-400">⏰ Time&apos;s up!</span>
-                        )}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {lastResult && (
+                    <motion.div
+                      key={lastResult + String(buzzedPlayerId)}
+                      initial={{ opacity: 0, scale: 0.7 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      className="mt-6 text-center font-display text-3xl sm:text-4xl"
+                    >
+                      {lastResult === "correct" && (
+                        <span className="text-emerald-400">✅ Correct!</span>
+                      )}
+                      {lastResult === "wrong" && (
+                        <span className="text-red-400">❌ Nope!</span>
+                      )}
+                      {lastResult === "timeUp" && (
+                        <span className="text-amber-400">⏰ Time&apos;s up!</span>
+                      )}
+                    </motion.div>
+                  )}
                 </div>
               )}
             </div>
@@ -248,11 +242,9 @@ export default function ClueModal() {
             )}
           </motion.div>
 
-          <AnimatePresence>
-            {stage === "daily-double" && (
-              <DailyDoubleReveal onDone={revealDailyDoubleWager} />
-            )}
-          </AnimatePresence>
+          {stage === "daily-double" && (
+            <DailyDoubleReveal onDone={revealDailyDoubleWager} />
+          )}
         </motion.div>
       )}
     </AnimatePresence>
