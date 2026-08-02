@@ -85,7 +85,7 @@ export default function UploadModal({ open, onClose, onLoad }: Props) {
           onClick={onClose}
         >
           <motion.div
-            className="panel my-auto w-full max-w-2xl overflow-hidden bg-jeopardy-plum/90 p-6 shadow-2xl"
+            className="panel my-auto w-full max-w-2xl overflow-hidden bg-jeopardy-plum/90 p-4 shadow-2xl sm:p-6"
             initial={{ scale: 0.92, y: 24, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
             exit={{ scale: 0.95, y: 12, opacity: 0 }}
@@ -94,7 +94,7 @@ export default function UploadModal({ open, onClose, onLoad }: Props) {
           >
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
-                <h2 className="font-display text-3xl gold-text">Load a Game Pack</h2>
+                <h2 className="font-display text-2xl gold-text sm:text-3xl">Load a Game Pack</h2>
                 <p className="mt-1 text-sm text-white/60">
                   Drop a JSON file, or paste it below. We&apos;ll check it before you play.
                 </p>
@@ -122,7 +122,7 @@ export default function UploadModal({ open, onClose, onLoad }: Props) {
                 if (file) readFile(file);
               }}
               onClick={() => fileInput.current?.click()}
-              className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-8 text-center transition ${
+              className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-5 text-center transition sm:p-8 ${
                 dragging
                   ? "border-jeopardy-gold bg-jeopardy-gold/10"
                   : "border-white/20 hover:border-jeopardy-electric hover:bg-white/5"

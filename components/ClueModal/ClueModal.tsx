@@ -69,13 +69,15 @@ export default function ClueModal() {
       {active && clue && (
         <motion.div
           key="clue"
-          className="fixed inset-0 z-40 flex flex-col bg-black/80 p-3 backdrop-blur-sm sm:p-6"
+          // Split padding rather than `p-*` so pb-safe isn't overridden — the
+          // judging buttons would otherwise sit under the home indicator.
+          className="no-select pb-safe fixed inset-0 z-40 flex flex-col bg-black/80 px-1.5 pt-1.5 backdrop-blur-sm sm:px-6 sm:pb-6 sm:pt-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
           <motion.div
-            className="relative mx-auto flex h-full w-full max-w-6xl flex-col overflow-hidden rounded-3xl border-2 border-jeopardy-electric/30 bg-gradient-to-b from-jeopardy-tile to-[#050f6b] shadow-2xl"
+            className="relative mx-auto flex h-full w-full max-w-6xl flex-col overflow-hidden rounded-xl border-2 border-jeopardy-electric/30 bg-gradient-to-b from-jeopardy-tile to-[#050f6b] shadow-2xl sm:rounded-3xl"
             initial={{ scale: 0.35, opacity: 0, rotateX: 45 }}
             animate={{ scale: 1, opacity: 1, rotateX: 0 }}
             exit={{ scale: 0.4, opacity: 0, rotateX: 25 }}
@@ -83,9 +85,9 @@ export default function ClueModal() {
             style={{ transformPerspective: 1400 }}
           >
             {/* Header */}
-            <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-black/25 px-4 py-3 sm:px-6">
+            <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-black/25 px-3 py-2 sm:gap-3 sm:px-6 sm:py-3">
               <div className="min-w-0">
-                <p className="truncate font-display text-base uppercase tracking-wide text-jeopardy-electric sm:text-xl">
+                <p className="truncate font-display text-sm uppercase tracking-wide text-jeopardy-electric sm:text-xl">
                   {clue.category}
                 </p>
                 {isDD && (
@@ -95,7 +97,7 @@ export default function ClueModal() {
                 )}
               </div>
               <div className="flex items-center gap-3">
-                <span className="font-display text-2xl gold-text sm:text-4xl">
+                <span className="font-display text-xl gold-text sm:text-4xl">
                   {money(headerAmount)}
                 </span>
                 <button
@@ -109,7 +111,7 @@ export default function ClueModal() {
             </div>
 
             {/* Body */}
-            <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-6 sm:px-10">
+            <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-3 py-4 sm:px-10 sm:py-6">
               {stage === "wager" ? (
                 <WagerPanel />
               ) : (
@@ -118,8 +120,8 @@ export default function ClueModal() {
                     key={stage === "answer" ? "q-small" : "q-big"}
                     className={`mx-auto max-w-4xl text-center font-display uppercase leading-tight text-shadow-hard transition-all ${
                       stage === "answer"
-                        ? "text-lg text-white/55 sm:text-2xl"
-                        : "text-2xl sm:text-4xl md:text-5xl"
+                        ? "text-sm text-white/55 sm:text-2xl"
+                        : "text-xl xs:text-2xl sm:text-4xl md:text-5xl short:!text-xl"
                     }`}
                   >
                     {clue.question}
@@ -131,12 +133,12 @@ export default function ClueModal() {
                       animate={{ opacity: 1, rotateX: 0, y: 0 }}
                       transition={{ type: "spring", stiffness: 180, damping: 18 }}
                       style={{ transformPerspective: 1000 }}
-                      className="mx-auto mt-8 max-w-4xl rounded-2xl border-2 border-jeopardy-gold/60 bg-jeopardy-gold/10 p-6 text-center"
+                      className="mx-auto mt-4 max-w-4xl rounded-xl border-2 border-jeopardy-gold/60 bg-jeopardy-gold/10 p-3 text-center sm:mt-8 sm:rounded-2xl sm:p-6"
                     >
-                      <p className="mb-2 text-xs uppercase tracking-[0.3em] text-jeopardy-gold/70">
+                      <p className="mb-1.5 text-[10px] uppercase tracking-[0.25em] text-jeopardy-gold/70 sm:mb-2 sm:text-xs sm:tracking-[0.3em]">
                         Correct response
                       </p>
-                      <p className="font-display text-2xl uppercase leading-tight gold-text sm:text-4xl">
+                      <p className="font-display text-xl uppercase leading-tight gold-text sm:text-4xl">
                         {clue.answer}
                       </p>
                     </motion.div>
@@ -148,7 +150,7 @@ export default function ClueModal() {
                       key={lastResult + String(buzzedPlayerId)}
                       initial={{ opacity: 0, scale: 0.7 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      className="mt-6 text-center font-display text-3xl sm:text-4xl"
+                      className="mt-4 text-center font-display text-2xl sm:mt-6 sm:text-4xl"
                     >
                       {lastResult === "correct" && (
                         <span className="text-emerald-400">✅ Correct!</span>
@@ -167,7 +169,7 @@ export default function ClueModal() {
 
             {/* Controls */}
             {stage !== "wager" && stage !== "daily-double" && (
-              <div className="border-t border-white/10 bg-black/30 p-3 sm:p-4">
+              <div className="border-t border-white/10 bg-black/30 p-2 sm:p-4">
                 {stage === "question" && (
                   <div className="space-y-3">
                     {isDD ? (
@@ -190,15 +192,21 @@ export default function ClueModal() {
                     <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
                       {buzzed ? (
                         <>
-                          <button className="btn-green" onClick={() => judge(true)}>
+                          <button
+                            className="btn-green flex-1 px-3 sm:flex-none sm:px-5"
+                            onClick={() => judge(true)}
+                          >
                             <Check size={18} /> Correct {money(stake)}
                           </button>
-                          <button className="btn-red" onClick={() => judge(false)}>
+                          <button
+                            className="btn-red flex-1 px-3 sm:flex-none sm:px-5"
+                            onClick={() => judge(false)}
+                          >
                             <X size={18} /> Wrong −{money(stake)}
                           </button>
                         </>
                       ) : (
-                        <button className="btn-ghost" onClick={revealAnswer}>
+                        <button className="btn-ghost w-full sm:w-auto" onClick={revealAnswer}>
                           <Eye size={18} /> Reveal Answer
                         </button>
                       )}
@@ -210,22 +218,26 @@ export default function ClueModal() {
                   <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
                     {lastResult !== "correct" && (
                       <>
-                        <span className="text-xs uppercase tracking-widest text-white/35">
+                        <span className="w-full text-center text-[10px] uppercase tracking-widest text-white/35 sm:w-auto sm:text-xs">
                           Award anyway:
                         </span>
                         {players.map((p) => (
                           <button
                             key={p.id}
                             onClick={() => awardTo(p.id)}
-                            className="btn-ghost px-3 py-2 text-sm"
+                            className="btn-ghost px-2.5 py-2 text-xs sm:px-3 sm:text-sm"
                             title={`Give ${money(stake)} to ${p.name}`}
                           >
-                            <span className="text-lg">{p.emoji}</span> {p.name}
+                            <span className="text-base sm:text-lg">{p.emoji}</span>
+                            <span className="max-w-[5rem] truncate sm:max-w-none">{p.name}</span>
                           </button>
                         ))}
                       </>
                     )}
-                    <button className="btn-gold ml-auto" onClick={closeClue}>
+                    <button
+                      className="btn-gold w-full sm:ml-auto sm:w-auto"
+                      onClick={closeClue}
+                    >
                       {lastResult === "correct" ? (
                         <>
                           Next Clue <ArrowRight size={18} />

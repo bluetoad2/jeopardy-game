@@ -18,48 +18,48 @@ export default function GameScreen() {
   const total = tiles.length;
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="flex items-center gap-3 px-3 py-3 sm:px-6">
+    <div className="flex min-h-[100dvh] flex-col">
+      <header className="flex items-center gap-0.5 px-2 py-2 sm:gap-3 sm:px-6 sm:py-3 short:!py-1">
         <div className="min-w-0 flex-1">
-          <h1 className="truncate font-display text-xl leading-none sm:text-3xl">
+          <h1 className="truncate font-display text-base leading-none sm:text-3xl short:!text-base">
             <span className="gold-text">{pack.title}</span>
           </h1>
-          <p className="text-xs text-white/40">
+          <p className="text-[10px] text-white/40 sm:text-xs short:hidden">
             {left > 0 ? `${left} of ${total} clues left` : "Board complete!"}
           </p>
         </div>
 
         <button
           onClick={() => setHelp(true)}
-          className="rounded-lg p-2 text-white/50 transition hover:bg-white/10 hover:text-white"
+          className="shrink-0 rounded-lg p-1.5 text-white/50 transition sm:p-2 hover:bg-white/10 hover:text-white"
           title="How to play"
         >
           <HelpCircle size={20} />
         </button>
         <button
           onClick={() => setSoundOn(!soundOn)}
-          className="rounded-lg p-2 text-white/50 transition hover:bg-white/10 hover:text-white"
+          className="shrink-0 rounded-lg p-1.5 text-white/50 transition sm:p-2 hover:bg-white/10 hover:text-white"
           title={soundOn ? "Mute sounds" : "Unmute sounds"}
         >
           {soundOn ? <Volume2 size={20} /> : <VolumeX size={20} />}
         </button>
         <button
           onClick={goToFinal}
-          className="rounded-lg p-2 text-white/50 transition hover:bg-jeopardy-gold/20 hover:text-jeopardy-gold"
+          className="shrink-0 rounded-lg p-1.5 text-white/50 transition sm:p-2 hover:bg-jeopardy-gold/20 hover:text-jeopardy-gold"
           title="End game and show final standings"
         >
           <Trophy size={20} />
         </button>
         <button
           onClick={backToSetup}
-          className="rounded-lg p-2 text-white/50 transition hover:bg-red-500/20 hover:text-red-300"
+          className="shrink-0 rounded-lg p-1.5 text-white/50 transition sm:p-2 hover:bg-red-500/20 hover:text-red-300"
           title="Quit to setup"
         >
           <LogOut size={20} />
         </button>
       </header>
 
-      <main className="flex flex-1 items-center px-2 pb-4 sm:px-4">
+      <main className="px-safe flex flex-1 items-center pb-2 sm:px-4 sm:pb-4 short:!pb-0">
         <Board />
       </main>
 

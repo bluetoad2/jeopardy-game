@@ -35,11 +35,11 @@ export default function WagerPanel() {
         <motion.div
           animate={{ rotate: [0, 10, -10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
-          className={`flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br text-5xl shadow-glow ${player.color}`}
+          className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br text-3xl shadow-glow sm:h-20 sm:w-20 sm:text-5xl ${player.color}`}
         >
           {player.emoji}
         </motion.div>
-        <h2 className="font-display text-3xl sm:text-4xl">
+        <h2 className="font-display text-xl sm:text-4xl">
           <span className="gold-text">{player.name}</span>, what&apos;s your wager?
         </h2>
         <p className="text-sm text-white/50">
@@ -59,7 +59,8 @@ export default function WagerPanel() {
             autoFocus
             onChange={(e) => setAmount(Number(e.target.value))}
             onKeyDown={(e) => e.key === "Enter" && commit()}
-            className="w-48 rounded-xl border border-white/15 bg-black/40 px-4 py-3 text-center font-display text-4xl text-jeopardy-gold outline-none focus:border-jeopardy-gold"
+            inputMode="numeric"
+            className="w-36 rounded-xl border border-white/15 bg-black/40 px-3 py-2.5 text-center font-display text-3xl text-jeopardy-gold outline-none focus:border-jeopardy-gold sm:w-48 sm:px-4 sm:py-3 sm:text-4xl"
           />
         </div>
 
@@ -115,7 +116,10 @@ export default function WagerPanel() {
         </div>
       )}
 
-      <button onClick={commit} className="btn-gold mt-6 px-10 py-4 font-display text-xl">
+      <button
+        onClick={commit}
+        className="btn-gold mt-4 w-full px-6 py-3.5 font-display text-lg sm:mt-6 sm:w-auto sm:px-10 sm:py-4 sm:text-xl"
+      >
         Lock In {money(Math.max(0, Math.min(amount, max)))}
       </button>
     </motion.div>

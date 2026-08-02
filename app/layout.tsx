@@ -25,6 +25,9 @@ export const viewport: Viewport = {
   themeColor: "#060B3B",
   width: "device-width",
   initialScale: 1,
+  // Let the board run edge to edge on notched phones; safe-area insets are
+  // handled per-component where it matters (the sticky scoreboard).
+  viewportFit: "cover",
 };
 
 export default function RootLayout({

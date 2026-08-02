@@ -1,6 +1,6 @@
 # 🎉 Jeopardy Night!
 
-A playful, local-multiplayer Jeopardy game show for laptops, iPads, and TVs you cast a browser to. Upload your own question packs, buzz in on the keyboard, hunt for Daily Doubles, and crown a champion with confetti.
+A playful, local-multiplayer Jeopardy game show for phones, laptops, iPads, and TVs you cast a browser to. Upload your own question packs, buzz in on the keyboard (or by tapping), hunt for Daily Doubles, and crown a champion with confetti.
 
 Built with Next.js 15 (App Router) + TypeScript + Tailwind + Framer Motion. No backend, no database, no API keys — it deploys to Vercel as a static page.
 
@@ -82,6 +82,15 @@ lib/
   types.ts               Shared types
 public/sample-pack.json  Built-in pack, also the downloadable template
 ```
+
+## On a phone
+
+The full 6×5 board fits on a phone screen in both orientations — no pinching, no side-scrolling. A few things change automatically below the `sm` breakpoint:
+
+- **Tapping replaces the keyboard.** Buzzer keys are hidden (a phone has none) and everyone buzzes by tapping their own card in the bottom bar, or the big buttons on the clue card.
+- **Rows get a fixed height** instead of an aspect ratio, so six columns at 375px don't collapse into unreadably thin slivers.
+- **Held sideways**, a phone is wide enough to match `sm:` but only ~390px tall, so a `short:` variant (`max-height: 500px`) compacts the header, tiles, and scoreboard to keep the board on one screen.
+- Layout respects notch and home-indicator safe areas, and taps skip the 300ms delay.
 
 ## Notes
 

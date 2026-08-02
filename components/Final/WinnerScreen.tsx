@@ -9,7 +9,7 @@ import { playSound } from "@/lib/sounds";
 import type { Player } from "@/lib/types";
 
 const MEDALS = ["🥇", "🥈", "🥉"];
-const PODIUM_H = ["h-40 sm:h-56", "h-28 sm:h-40", "h-20 sm:h-28"];
+const PODIUM_H = ["h-24 sm:h-56", "h-16 sm:h-40", "h-11 sm:h-28"];
 
 function fireConfetti() {
   const end = Date.now() + 2500;
@@ -70,7 +70,7 @@ export default function WinnerScreen() {
   const rest = ranked.slice(3);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-4 py-10">
+    <div className="flex min-h-[100dvh] flex-col items-center justify-center px-3 py-6 sm:px-4 sm:py-10">
       <AnimatePresence mode="wait">
         {!revealed ? (
           <motion.div
@@ -123,7 +123,7 @@ export default function WinnerScreen() {
               >
                 👑
               </motion.div>
-              <h1 className="font-display text-4xl leading-none text-shadow-hard sm:text-6xl">
+              <h1 className="text-balance font-display text-3xl leading-none text-shadow-hard xs:text-4xl sm:text-6xl">
                 {tie ? (
                   <span className="text-jeopardy-electric">IT&apos;S A TIE!</span>
                 ) : (
@@ -153,18 +153,18 @@ export default function WinnerScreen() {
                     stiffness: 160,
                     damping: 16,
                   }}
-                  className="flex w-24 flex-col items-center sm:w-40"
+                  className="flex w-[6.5rem] flex-col items-center xs:w-28 sm:w-40"
                 >
-                  <div className="mb-1 text-3xl sm:text-4xl">{MEDALS[place]}</div>
+                  <div className="mb-1 text-2xl sm:text-4xl">{MEDALS[place]}</div>
                   <div
-                    className={`mb-2 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br text-3xl shadow-glow sm:h-20 sm:w-20 sm:text-5xl ${player.color}`}
+                    className={`mb-1.5 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br text-2xl shadow-glow sm:mb-2 sm:h-20 sm:w-20 sm:rounded-2xl sm:text-5xl ${player.color}`}
                   >
                     {player.emoji}
                   </div>
-                  <p className="max-w-full truncate text-center text-sm font-semibold sm:text-lg">
+                  <p className="max-w-full truncate text-center text-xs font-semibold sm:text-lg">
                     {player.name}
                   </p>
-                  <p className="font-display text-lg gold-text sm:text-2xl">
+                  <p className="font-display text-base gold-text sm:text-2xl">
                     {money(player.score)}
                   </p>
                   <div
@@ -204,7 +204,7 @@ export default function WinnerScreen() {
 
             <div className="flex flex-wrap justify-center gap-3">
               <button
-                className="btn-gold px-8 py-4 font-display text-xl"
+                className="btn-gold flex-1 whitespace-nowrap px-3 py-3.5 font-display text-base sm:flex-none sm:px-8 sm:py-4 sm:text-xl"
                 onClick={() => {
                   playSound("cardOpen");
                   playAgain();
@@ -212,7 +212,10 @@ export default function WinnerScreen() {
               >
                 <RotateCcw size={20} /> Play Again
               </button>
-              <button className="btn-blue px-8 py-4 font-display text-xl" onClick={backToSetup}>
+              <button
+                className="btn-blue flex-1 whitespace-nowrap px-3 py-3.5 font-display text-base sm:flex-none sm:px-8 sm:py-4 sm:text-xl"
+                onClick={backToSetup}
+              >
                 <Upload size={20} /> Load New Pack
               </button>
             </div>

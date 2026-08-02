@@ -84,7 +84,7 @@ export default function SetupScreen() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:py-12">
+    <div className="mx-auto w-full max-w-5xl px-3 py-6 sm:px-4 sm:py-12">
       {/* Hero */}
       <motion.header
         initial={{ opacity: 0, y: -20 }}
@@ -98,7 +98,7 @@ export default function SetupScreen() {
         >
           🎉
         </motion.div>
-        <h1 className="font-display text-5xl leading-none text-shadow-hard sm:text-7xl">
+        <h1 className="font-display text-4xl leading-none text-shadow-hard xs:text-5xl sm:text-7xl">
           <span className="gold-text">JEOPARDY</span>{" "}
           <span className="text-jeopardy-electric">NIGHT</span>
         </h1>
@@ -154,7 +154,13 @@ export default function SetupScreen() {
           <div>
             <h2 className="font-display text-2xl">Players & Teams</h2>
             <p className="text-sm text-white/50">
-              Name them, pick an emoji, claim a buzzer key.
+              <span className="hidden sm:inline">
+                Name them, pick an emoji, claim a buzzer key.
+              </span>
+              <span className="sm:hidden">
+                Name them and pick an emoji. On a phone, everyone taps to buzz —
+                the keys only matter on a computer.
+              </span>
             </p>
           </div>
           <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/25 p-1.5">
@@ -250,7 +256,7 @@ export default function SetupScreen() {
                       initial={{ opacity: 0, y: -8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
-                      className="mt-3 grid grid-cols-8 gap-1 rounded-xl border border-white/10 bg-jeopardy-plum/95 p-2"
+                      className="mt-3 grid grid-cols-6 gap-1 rounded-xl border border-white/10 bg-jeopardy-plum/95 p-2 xs:grid-cols-8"
                     >
                       {EMOJI_CHOICES.map((e) => (
                         <button
@@ -260,7 +266,7 @@ export default function SetupScreen() {
                             setEmojiFor(null);
                             playSound("select");
                           }}
-                          className="rounded-lg p-1 text-xl transition hover:scale-125 hover:bg-white/10"
+                          className="rounded-lg p-1.5 text-2xl transition hover:scale-125 hover:bg-white/10 sm:p-1 sm:text-xl"
                         >
                           {e}
                         </button>
@@ -280,7 +286,8 @@ export default function SetupScreen() {
             );
             playSound("select");
           }}
-          className="mt-3 text-xs text-white/40 underline underline-offset-4 transition hover:text-white/70"
+          // Buzzer keys are a desktop-only concern, so this shortcut is too.
+          className="mt-1 hidden py-2 text-xs text-white/40 underline underline-offset-4 transition hover:text-white/70 sm:inline-block"
         >
           Reset buzzer keys to {DEFAULT_KEYS.slice(0, players.length).join(" · ")}
         </button>

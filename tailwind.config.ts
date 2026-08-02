@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 const config: Config = {
   content: [
@@ -8,6 +9,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      screens: {
+        // Small-phone vs large-phone split (iPhone SE is 375, most are 390+).
+        xs: "400px",
+      },
       colors: {
         jeopardy: {
           navy: "#060B3B",
@@ -51,7 +56,16 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // A phone held sideways is wide enough to match `sm:` but only ~390px
+    // tall, so the board needs its own compact treatment. Registered as a
+    // variant (rather than a `raw` screen) so it reliably emits CSS. Width and
+    // height are independent axes and Tailwind orders this before the width
+    // breakpoints, so `short:` overrides are written `short:!x` to win.
+    plugin(({ addVariant }) => {
+      addVariant("short", "@media (max-height: 500px)");
+    }),
+  ],
 };
 
 export default config;

@@ -44,7 +44,7 @@ export default function DailyDoubleReveal({ onDone }: { onDone: () => void }) {
         >
           💰
         </motion.div>
-        <h1 className="font-display text-6xl leading-[0.9] text-shadow-hard sm:text-8xl md:text-9xl">
+        <h1 className="font-display text-5xl leading-[0.9] text-shadow-hard xs:text-6xl sm:text-8xl md:text-9xl">
           <span className="block gold-text">DAILY</span>
           <span className="block text-jeopardy-electric">DOUBLE!</span>
         </h1>
